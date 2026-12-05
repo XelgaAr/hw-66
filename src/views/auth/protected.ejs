@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<section class="account-layout">
+  <div class="account-intro"><p class="role">Личный кабинет</p><h1>Здравствуйте, <%= currentUser.name %></h1><a class="button" href="<%= root %>articles/">Открыть журнал →</a></div>
+  <div class="account-card"><span class="avatar large" aria-hidden="true"><%= initials(currentUser.name) %></span>
+    <dl><dt>Имя</dt><dd><%= currentUser.name %></dd><dt>Email</dt><dd><%= currentUser.email %></dd></dl>
+    <form method="post" action="<%= root %>logout"><button class="text-button" type="submit">Выйти из аккаунта →</button></form>
+  </div>
+</section>
+<%- include('../partials/footer') %>

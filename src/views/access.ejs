@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<section class="page-head">
+  <h1>Вход в журнал</h1>
+  <p class="lead">На GitHub Pages доступно чтение журнала. Регистрация и личный кабинет работают на локальном сервере.</p>
+</section>
+<section class="body-copy">
+  <h2>Проверка в браузере</h2>
+  <p>Откройте папку проекта в VS Code. В терминале установите зависимости и запустите демонстрацию с временной базой MongoDB.</p>
+  <pre>npm ci
+npm run demo</pre>
+  <p>Откройте <code>http://localhost:3000/register</code> и создайте учебную учётную запись. После входа откроется кабинет по адресу <code>/protected</code>. Для повторного входа используйте <code>/login</code>.</p>
+  <p><a class="back" href="<%= root %>articles/">← Вернуться к статьям</a></p>
+</section>
+<%- include('partials/footer') %>

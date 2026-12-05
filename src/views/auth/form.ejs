@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="account-layout">
+  <div class="account-intro"><h1><%= title %></h1><p class="lead"><%= kind === 'register' ? 'Создайте личный кабинет читателя.' : 'Войдите в личный кабинет читателя.' %></p><a class="back" href="<%= root %>articles/">← Вернуться к статьям</a></div>
+  <div class="account-card">
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <form method="post" action="<%= root %><%= kind %>">
+      <% if (kind === 'register') { %><label for="name">Имя</label><input id="name" name="name" value="<%= name %>" autocomplete="name" maxlength="80" required><% } %>
+      <label for="email">Email</label><input id="email" name="email" type="email" value="<%= email %>" autocomplete="username" maxlength="254" required>
+      <label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="<%= kind === 'register' ? 'new-password' : 'current-password' %>" minlength="12" maxlength="128" required aria-describedby="password-hint">
+      <p id="password-hint" class="field-hint">От 12 до 128 символов. Можно использовать фразу.</p>
+      <button class="button" type="submit"><%= kind === 'register' ? 'Создать аккаунт' : 'Войти' %><span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-switch"><%= kind === 'register' ? 'Уже есть аккаунт?' : 'Впервые здесь?' %> <a href="<%= root %><%= kind === 'register' ? 'login' : 'register' %>"><%= kind === 'register' ? 'Войти' : 'Зарегистрироваться' %></a></p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

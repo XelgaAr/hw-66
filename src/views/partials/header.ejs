@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Зенит</title>
+  <link rel="stylesheet" href="<%= root %>assets/site.css">
+  <% if (section === 'workbench') { %><link rel="stylesheet" href="<%= root %>assets/workbench/console.css"><% } %>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead wrap">
+  <a class="brand" href="<%= root %>" aria-label="Зенит — главная"><span class="brand-icon" aria-hidden="true"></span>Зенит</a>
+  <p class="mast-note">Журнал о космосе</p>
+  <nav aria-label="Разделы журнала">
+    <a href="<%= root %>articles/" <% if (section === 'articles') { %>aria-current="true"<% } %>>Статьи</a>
+    <a href="<%= root %>workbench/" <%= section === 'workbench' ? 'aria-current=page' : '' %>>Практикум</a>
+    <a href="<%= root %>users/" <% if (section === 'users') { %>aria-current="true"<% } %>>Авторы</a>
+    <a href="<%= root %><%= staticSite ? 'access/' : currentUser ? 'protected' : 'login' %>" <% if (section === 'auth') { %>aria-current="true"<% } %>><%= staticSite || currentUser ? 'Кабинет' : 'Войти' %></a>
+  </nav>
+</header>
+<main class="wrap" id="main">

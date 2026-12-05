@@ -1,0 +1,24 @@
+.wb-heading { padding-block: clamp(32px, 6vw, 80px) 24px; }
+.wb-heading h1 { font-size: clamp(42px, 6vw, 80px); }
+.wb-heading .lead { margin-top: 12px; max-width: 58ch; }
+.wb-actions { background: #e9eedf; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px 24px; }
+.wb-actions p { margin:6px 0 0; line-height:1.5; max-width:72ch; }
+.wb-actions .button { flex:none; margin:0; cursor:pointer; border:1px solid var(--ink); color:var(--paper); background:var(--ink); font:inherit; padding:10px 15px; }
+.wb-actions button:disabled { opacity:.6; cursor:wait; }
+#notice:not(:empty) { margin-block:12px; }
+.wb-layout { display:grid; grid-template-columns:minmax(180px, 235px) minmax(0, 1fr); gap:clamp(24px, 5vw,72px); margin-top:30px; align-items:start; }
+.wb-nav { display:flex; flex-direction:column; gap:0; margin:0; align-items:stretch; position:sticky; top:1rem; }
+.wb-nav a { display:flex; flex-direction:column; gap:3px; border-top:1px solid var(--line); padding:9px 2px; text-decoration:none; }
+.wb-nav a:hover { color:var(--blue); }
+.wb-nav code { font-size:16px; }
+.wb-nav span { font-size:12px; color:var(--muted); }
+.wb-record { padding:20px 0 32px; border-top:1px solid var(--ink); scroll-margin-top:16px; min-width:0; }
+.wb-record h2 { font-size:clamp(26px,4vw,42px); }
+.wb-record p { margin:8px 0 16px; line-height:1.5; }
+.wb-request { background:#e6e6df; padding:10px 14px; overflow-wrap:anywhere; font:14px/1.6 monospace; }
+.wb-request strong { color:#2a487d; }
+.wb-record pre { margin:0; padding:12px 14px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.55 monospace; }
+.wb-record [data-body] { border:1px solid var(--line); }
+.wb-response { margin-top:8px; background:#182237; color:#f2f4f8; }
+.wb-response span { display:block; font:600 13px monospace; color:#d9e68d; padding:12px 14px 0; }
+@media(max-width:740px) { .wb-layout { display:block; } .wb-nav { position:static; display:grid; grid-template-columns:1fr 1fr; column-gap:10px; margin-bottom:24px; } .wb-actions { flex-wrap:wrap; padding:15px; } }

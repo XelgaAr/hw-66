@@ -1,0 +1,151 @@
+[
+  {
+    "name": "insertOne",
+    "title": "Добавить статью",
+    "description": "Создаём одну запись. Её идентификатор понадобится для обновления, замены и удаления.",
+    "method": "POST",
+    "path": "/api/articles",
+    "body": {
+      "title": "Лунный терминатор",
+      "content": "Краткая запись наблюдения в первую четверть.",
+      "topic": "Наблюдения"
+    },
+    "status": 201,
+    "result": {
+      "insertedId": "6b144a9e19196924393ff5e6"
+    }
+  },
+  {
+    "name": "insertMany",
+    "title": "Добавить две статьи",
+    "description": "Передаём массив из двух документов и сохраняем оба полученных идентификатора.",
+    "method": "POST",
+    "path": "/api/articles/bulk",
+    "body": [
+      {
+        "title": "Юпитер на рассвете",
+        "content": "На диске различимы две полосы.",
+        "topic": "Заметки"
+      },
+      {
+        "title": "Сатурн вечером",
+        "content": "Кольца видны с ребра.",
+        "topic": "Заметки"
+      }
+    ],
+    "status": 201,
+    "result": {
+      "insertedCount": 2,
+      "insertedIds": [
+        "6b144a9e19196924393ff5e7",
+        "6b144a9e19196924393ff5e8"
+      ]
+    }
+  },
+  {
+    "name": "updateOne",
+    "title": "Изменить поле",
+    "description": "Обновляем описание только у первой статьи. Заголовок и текст сохраняются.",
+    "method": "PATCH",
+    "path": "/api/articles/6b144a9e19196924393ff5e6",
+    "body": {
+      "summary": "Замечены вытянутые тени кратеров."
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 1,
+      "modifiedCount": 1
+    }
+  },
+  {
+    "name": "updateMany",
+    "title": "Обновить две статьи",
+    "description": "Выбираем обе записи из пакета по их идентификаторам и меняем рубрику.",
+    "method": "PATCH",
+    "path": "/api/articles/bulk",
+    "body": {
+      "filter": {
+        "ids": [
+          "6b144a9e19196924393ff5e7",
+          "6b144a9e19196924393ff5e8"
+        ]
+      },
+      "changes": {
+        "topic": "Планеты"
+      }
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 2,
+      "modifiedCount": 2
+    }
+  },
+  {
+    "name": "find",
+    "title": "Прочитать выбранные поля",
+    "description": "Выбираем статьи из пакета. Проекция возвращает только заголовок и рубрику.",
+    "method": "GET",
+    "path": "/api/articles?ids=6b144a9e19196924393ff5e7,6b144a9e19196924393ff5e8&fields=title,topic",
+    "status": 200,
+    "result": {
+      "data": [
+        {
+          "title": "Юпитер на рассвете",
+          "topic": "Планеты"
+        },
+        {
+          "title": "Сатурн вечером",
+          "topic": "Планеты"
+        }
+      ],
+      "limit": 20,
+      "skip": 0
+    }
+  },
+  {
+    "name": "replaceOne",
+    "title": "Заменить документ",
+    "description": "Записываем новый заголовок и текст первой статьи. Прежние необязательные поля удаляются.",
+    "method": "PUT",
+    "path": "/api/articles/6b144a9e19196924393ff5e6",
+    "body": {
+      "title": "Повторное наблюдение",
+      "content": "Освещение лунного рельефа изменилось."
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 1,
+      "modifiedCount": 1
+    }
+  },
+  {
+    "name": "deleteOne",
+    "title": "Удалить статью",
+    "description": "Удаляем первую статью по идентификатору, полученному при добавлении.",
+    "method": "DELETE",
+    "path": "/api/articles/6b144a9e19196924393ff5e6",
+    "status": 200,
+    "result": {
+      "deletedCount": 1
+    }
+  },
+  {
+    "name": "deleteMany",
+    "title": "Удалить две статьи",
+    "description": "Удаляем обе записи из пакета. Исходные статьи каталога остаются в базе.",
+    "method": "DELETE",
+    "path": "/api/articles/bulk",
+    "body": {
+      "filter": {
+        "ids": [
+          "6b144a9e19196924393ff5e7",
+          "6b144a9e19196924393ff5e8"
+        ]
+      }
+    },
+    "status": 200,
+    "result": {
+      "deletedCount": 2
+    }
+  }
+]

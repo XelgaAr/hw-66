@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум MongoDB · Зенит</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/workbench/console.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead wrap">
+  <a class="brand" href="../" aria-label="Зенит — главная"><span class="brand-icon" aria-hidden="true"></span>Зенит</a>
+  <p class="mast-note">Журнал о космосе</p>
+  <nav aria-label="Разделы журнала">
+    <a href="../articles/" >Статьи</a>
+    <a href="../workbench/" aria-current=page>Практикум</a>
+    <a href="../users/" >Авторы</a>
+    <a href="../access/" >Кабинет</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+
+<section class="wb-heading">
+  <h1>Практикум MongoDB</h1>
+  <p class="lead">Один документ и пакет из двух статей проходят полный цикл работы с коллекцией.</p>
+</section>
+<section class="wb-actions">
+  <div>
+    <strong id="source">Сохранённый пример</strong>
+    <p>Здесь показаны ответы локального Express-сервера. Для работы с базой откройте эту страницу после запуска проекта.
+    </p>
+  </div>
+  
+</section>
+<p id="notice" role="status"></p>
+<div class="wb-layout">
+  <nav class="wb-nav" aria-label="Операции MongoDB">
+  
+    <a href="#op-insertOne"><code>insertOne</code><span>Добавить статью</span></a>
+  
+    <a href="#op-insertMany"><code>insertMany</code><span>Добавить две статьи</span></a>
+  
+    <a href="#op-updateOne"><code>updateOne</code><span>Изменить поле</span></a>
+  
+    <a href="#op-updateMany"><code>updateMany</code><span>Обновить две статьи</span></a>
+  
+    <a href="#op-find"><code>find</code><span>Прочитать выбранные поля</span></a>
+  
+    <a href="#op-replaceOne"><code>replaceOne</code><span>Заменить документ</span></a>
+  
+    <a href="#op-deleteOne"><code>deleteOne</code><span>Удалить статью</span></a>
+  
+    <a href="#op-deleteMany"><code>deleteMany</code><span>Удалить две статьи</span></a>
+  
+  </nav>
+  <div class="wb-records">
+  
+    <section class="wb-record" id="op-insertOne" aria-labelledby="label-insertOne">
+      <h2 id="label-insertOne">Добавить статью</h2>
+      <p>Создаём одну запись. Её идентификатор понадобится для обновления, замены и удаления.</p>
+      <div class="wb-request"><strong>POST</strong> <code data-path>/api/articles</code></div>
+      <pre data-body>{
+  &#34;title&#34;: &#34;Лунный терминатор&#34;,
+  &#34;content&#34;: &#34;Краткая запись наблюдения в первую четверть.&#34;,
+  &#34;topic&#34;: &#34;Наблюдения&#34;
+}</pre>
+      <div class="wb-response"><span data-status>HTTP 201</span><pre data-result>{
+  &#34;insertedId&#34;: &#34;6b144a9e19196924393ff5e6&#34;
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-insertMany" aria-labelledby="label-insertMany">
+      <h2 id="label-insertMany">Добавить две статьи</h2>
+      <p>Передаём массив из двух документов и сохраняем оба полученных идентификатора.</p>
+      <div class="wb-request"><strong>POST</strong> <code data-path>/api/articles/bulk</code></div>
+      <pre data-body>[
+  {
+    &#34;title&#34;: &#34;Юпитер на рассвете&#34;,
+    &#34;content&#34;: &#34;На диске различимы две полосы.&#34;,
+    &#34;topic&#34;: &#34;Заметки&#34;
+  },
+  {
+    &#34;title&#34;: &#34;Сатурн вечером&#34;,
+    &#34;content&#34;: &#34;Кольца видны с ребра.&#34;,
+    &#34;topic&#34;: &#34;Заметки&#34;
+  }
+]</pre>
+      <div class="wb-response"><span data-status>HTTP 201</span><pre data-result>{
+  &#34;insertedCount&#34;: 2,
+  &#34;insertedIds&#34;: [
+    &#34;6b144a9e19196924393ff5e7&#34;,
+    &#34;6b144a9e19196924393ff5e8&#34;
+  ]
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-updateOne" aria-labelledby="label-updateOne">
+      <h2 id="label-updateOne">Изменить поле</h2>
+      <p>Обновляем описание только у первой статьи. Заголовок и текст сохраняются.</p>
+      <div class="wb-request"><strong>PATCH</strong> <code data-path>/api/articles/6b144a9e19196924393ff5e6</code></div>
+      <pre data-body>{
+  &#34;summary&#34;: &#34;Замечены вытянутые тени кратеров.&#34;
+}</pre>
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;matchedCount&#34;: 1,
+  &#34;modifiedCount&#34;: 1
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-updateMany" aria-labelledby="label-updateMany">
+      <h2 id="label-updateMany">Обновить две статьи</h2>
+      <p>Выбираем обе записи из пакета по их идентификаторам и меняем рубрику.</p>
+      <div class="wb-request"><strong>PATCH</strong> <code data-path>/api/articles/bulk</code></div>
+      <pre data-body>{
+  &#34;filter&#34;: {
+    &#34;ids&#34;: [
+      &#34;6b144a9e19196924393ff5e7&#34;,
+      &#34;6b144a9e19196924393ff5e8&#34;
+    ]
+  },
+  &#34;changes&#34;: {
+    &#34;topic&#34;: &#34;Планеты&#34;
+  }
+}</pre>
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;matchedCount&#34;: 2,
+  &#34;modifiedCount&#34;: 2
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-find" aria-labelledby="label-find">
+      <h2 id="label-find">Прочитать выбранные поля</h2>
+      <p>Выбираем статьи из пакета. Проекция возвращает только заголовок и рубрику.</p>
+      <div class="wb-request"><strong>GET</strong> <code data-path>/api/articles?ids=6b144a9e19196924393ff5e7,6b144a9e19196924393ff5e8&amp;fields=title,topic</code></div>
+      
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;data&#34;: [
+    {
+      &#34;title&#34;: &#34;Юпитер на рассвете&#34;,
+      &#34;topic&#34;: &#34;Планеты&#34;
+    },
+    {
+      &#34;title&#34;: &#34;Сатурн вечером&#34;,
+      &#34;topic&#34;: &#34;Планеты&#34;
+    }
+  ],
+  &#34;limit&#34;: 20,
+  &#34;skip&#34;: 0
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-replaceOne" aria-labelledby="label-replaceOne">
+      <h2 id="label-replaceOne">Заменить документ</h2>
+      <p>Записываем новый заголовок и текст первой статьи. Прежние необязательные поля удаляются.</p>
+      <div class="wb-request"><strong>PUT</strong> <code data-path>/api/articles/6b144a9e19196924393ff5e6</code></div>
+      <pre data-body>{
+  &#34;title&#34;: &#34;Повторное наблюдение&#34;,
+  &#34;content&#34;: &#34;Освещение лунного рельефа изменилось.&#34;
+}</pre>
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;matchedCount&#34;: 1,
+  &#34;modifiedCount&#34;: 1
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-deleteOne" aria-labelledby="label-deleteOne">
+      <h2 id="label-deleteOne">Удалить статью</h2>
+      <p>Удаляем первую статью по идентификатору, полученному при добавлении.</p>
+      <div class="wb-request"><strong>DELETE</strong> <code data-path>/api/articles/6b144a9e19196924393ff5e6</code></div>
+      
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;deletedCount&#34;: 1
+}</pre></div>
+    </section>
+  
+    <section class="wb-record" id="op-deleteMany" aria-labelledby="label-deleteMany">
+      <h2 id="label-deleteMany">Удалить две статьи</h2>
+      <p>Удаляем обе записи из пакета. Исходные статьи каталога остаются в базе.</p>
+      <div class="wb-request"><strong>DELETE</strong> <code data-path>/api/articles/bulk</code></div>
+      <pre data-body>{
+  &#34;filter&#34;: {
+    &#34;ids&#34;: [
+      &#34;6b144a9e19196924393ff5e7&#34;,
+      &#34;6b144a9e19196924393ff5e8&#34;
+    ]
+  }
+}</pre>
+      <div class="wb-response"><span data-status>HTTP 200</span><pre data-result>{
+  &#34;deletedCount&#34;: 2
+}</pre></div>
+    </section>
+  
+  </div>
+</div>
+
+</main>
+<footer class="wrap footer"><span>Зенит</span><span>Журнал о космосе</span></footer>
+</body>
+</html>
+

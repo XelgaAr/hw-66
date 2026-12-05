@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<section class="wb-heading">
+  <h1>Практикум MongoDB</h1>
+  <p class="lead">Один документ и пакет из двух статей проходят полный цикл работы с коллекцией.</p>
+</section>
+<section class="wb-actions">
+  <div>
+    <strong id="source">Сохранённый пример</strong>
+    <p><% if (staticPreview) { %>Здесь показаны ответы локального Express-сервера. Для работы с базой откройте эту страницу после запуска проекта.
+    <% } else if (currentUser) { %>Запуск создаст три временные статьи и удалит их по полученным ID в конце сценария.
+    <% } else { %>Войдите в журнал, чтобы повторить запросы на запущенном сервере.
+    <% } %></p>
+  </div>
+  <% if (!staticPreview && currentUser) { %>
+    <button type="button" class="button" id="execute">Выполнить 8 операций</button>
+  <% } else if (!staticPreview) { %>
+    <a class="button" href="<%= root %>login">Войти</a>
+  <% } %>
+</section>
+<p id="notice" role="status"></p>
+<div class="wb-layout">
+  <nav class="wb-nav" aria-label="Операции MongoDB">
+  <% for (const step of steps) { %>
+    <a href="#op-<%= step.name %>"><code><%= step.name %></code><span><%= step.title %></span></a>
+  <% } %>
+  </nav>
+  <div class="wb-records">
+  <% for (const step of steps) { %>
+    <section class="wb-record" id="op-<%= step.name %>" aria-labelledby="label-<%= step.name %>">
+      <h2 id="label-<%= step.name %>"><%= step.title %></h2>
+      <p><%= step.description %></p>
+      <div class="wb-request"><strong><%= step.method %></strong> <code data-path><%= step.path %></code></div>
+      <% if (step.body) { %><pre data-body><%= JSON.stringify(step.body, null, 2) %></pre><% } %>
+      <div class="wb-response"><span data-status>HTTP <%= step.status %></span><pre data-result><%= JSON.stringify(step.result, null, 2) %></pre></div>
+    </section>
+  <% } %>
+  </div>
+</div>
+<% if (!staticPreview && currentUser) { %>
+  <script type="module" src="<%= root %>assets/workbench/run.mjs"></script>
+<% } %>
+<%- include('partials/footer') %>
